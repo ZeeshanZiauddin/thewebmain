@@ -1,0 +1,193 @@
+@import "tailwindcss";
+/* Preline UI */
+@import "../../node_modules/preline/variants.css";
+@source "../../node_modules/preline/dist/*.js";
+@import "../../node_modules/preline/src/plugins/datepicker/styles.css";
+@import "../../vendor/filament/widgets/resources/css/index.css";
+
+/* Plugins */
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/aspect-ratio";
+
+/* Required by widgets */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-ink: #070a16;
+    --color-canvas: #070a16;
+    --color-surface: #0b1026;
+    --color-surface2: #0e1633;
+    --color-text: #eaf0ff;
+    --color-muted: #a8b3d6;
+    --color-border: #223064;
+
+    --color-primary: #06b6d4;
+    --color-primary-hover: #0891b2;
+    --color-accent: #ec4899;
+    --color-accent2: #a78bfa;
+
+    --color-good: #22c55e;
+    --color-warn: #f59e0b;
+
+    --font-heading: "Libre Bodoni", serif;
+    --font-body:
+        "Public Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI,
+        Roboto, Helvetica, Arial;
+
+    --shadow-glow:
+        0 0 0 1px rgba(34, 48, 100, 0.55), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* version 1.0 */
+:root {
+    color-scheme: dark;
+}
+
+body {
+    font-family:
+        "Public Sans",
+        system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        Helvetica,
+        Arial;
+    background: #070a16;
+    color: #eaf0ff;
+}
+
+.aurora-layer {
+    background:
+        radial-gradient(
+            1200px 700px at 15% 20%,
+            rgba(6, 182, 212, 0.22),
+            transparent 60%
+        ),
+        radial-gradient(
+            900px 600px at 85% 15%,
+            rgba(236, 72, 153, 0.22),
+            transparent 55%
+        ),
+        radial-gradient(
+            900px 600px at 55% 90%,
+            rgba(167, 139, 250, 0.2),
+            transparent 55%
+        ),
+        radial-gradient(
+            700px 500px at 20% 85%,
+            rgba(34, 197, 94, 0.14),
+            transparent 55%
+        );
+    filter: saturate(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reduce-motion\:no-anim {
+        animation: none !important;
+    }
+
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+.prose {
+    max-width: 100%;
+}
+
+/* Tailwind Prose Custom Colors */
+.prose {
+    color: var(--color-text);
+}
+
+.prose a {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.prose a:hover {
+    color: var(--color-primary-hover);
+}
+
+.prose strong {
+    color: var(--color-text);
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+}
+
+.prose p,
+.prose li,
+.prose blockquote,
+.prose dd,
+.prose dt {
+    color: var(--color-text);
+}
+
+.prose code {
+    color: var(--color-accent);
+    background-color: rgba(236, 72, 153, 0.1);
+    padding: 0.15rem 0.25rem;
+    border-radius: 0.25rem;
+}
+
+.prose pre {
+    background-color: var(--color-surface2);
+    color: var(--color-text);
+}
+
+.prose hr {
+    border-color: var(--color-border);
+}
+
+.prose blockquote {
+    border-left-color: var(--color-primary);
+    color: var(--color-muted);
+}
+
+.prose table {
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.prose th {
+    color: var(--color-text);
+    border-bottom-color: var(--color-border);
+}
+
+.prose td {
+    border-bottom-color: var(--color-border);
+}
+
+/* Optional: for dark mode variants if using Tailwind dark class */
+.dark .prose {
+    color: var(--color-text);
+}
+
+.dark .prose a {
+    color: var(--color-primary);
+}
+
+.dark .prose code {
+    color: var(--color-accent);
+}
+
+.vc {
+    z-index: 10;
+}

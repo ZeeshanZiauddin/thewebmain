@@ -1,0 +1,37 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "format": "npx prettier --write \"resources/**/*.blade.php\" \"resources/**/*.js\" \"resources/**/*.css\" && npx pint"
+    },
+    "dependencies": {
+        "@preline/carousel": "^4.0.0",
+        "@preline/datepicker": "^3.2.3",
+        "@preline/select": "^3.2.3",
+        "@tailwindcss/aspect-ratio": "^0.4.2",
+        "@tailwindcss/typography": "^0.5.19",
+        "@tailwindcss/vite": "^4.1.11",
+        "axios": "^1.7.4",
+        "concurrently": "^9.0.1",
+        "gsap": "^3.14.2",
+        "laravel-vite-plugin": "^2.0",
+        "lodash": "^4.17.21",
+        "preline": "^3.2.3",
+        "vanilla-calendar-pro": "^3.0.5",
+        "vite": "^7.0.4"
+    },
+    "optionalDependencies": {
+        "@rollup/rollup-linux-x64-gnu": "4.9.5",
+        "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
+        "lightningcss-linux-x64-gnu": "^1.29.1"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.11",
+        "autoprefixer": "^10.4.23",
+        "postcss": "^8.5.6",
+        "tailwindcss": "^4.1.18"
+    }
+}
