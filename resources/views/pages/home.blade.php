@@ -14,9 +14,11 @@
 
         <livewire:section.destination-section defer />
 
-
         <!-- Airline Slider -->
         <x-sections.airline-slider />
+
+        <!-- Install Pwa Section -->
+        <x-sections.pwa-install />
 
         <!-- Reviews Sections -->
         <livewire:section.review />

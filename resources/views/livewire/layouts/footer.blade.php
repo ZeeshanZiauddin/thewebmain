@@ -61,7 +61,7 @@
         </div>
         <div
             class="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-t border-border/70 pt-8 text-xs text-muted">
-            <p>© 2025 Aurora Atlas. All rights reserved.</p>
+            <p>© 2025 {{ db_config('website.seo.name') }}. All rights reserved.</p>
             <div class="flex gap-6">
                 <a class="hover:text-text transition-colors" href="{{ url('policies/privacy-policy') }}">Privacy
                     Policy</a>

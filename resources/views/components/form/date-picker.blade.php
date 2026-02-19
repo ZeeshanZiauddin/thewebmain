@@ -6,7 +6,8 @@
 'monthsToShow' => 2,
 'separator' => ' ⟶ ',
 'placeholder' => 'Select date',
-'background' => 'bg-white/5'
+'background' => 'bg-white/5',
+'inputid'=>''
 ])
 
 @php
@@ -31,7 +32,6 @@ $tenDaysAhead = Carbon::today()->addDays(10)->format('Y-m-d');
 $selectedDatesArray = $type === 'range' ? [$today . ' ' . $tenDaysAhead] : [$today];
 }
 
-$input_id = 'datepicker-' . uniqid();
 
 $datepickerOptions = [
 "applyUtilityClasses" => true,
@@ -80,6 +80,6 @@ $modelName = $attributes->wire('model')->value();
 }" x-init="initDatepicker()">
     <input {{ $attributes->whereDoesntStartWith('wire:model')->merge([
             'class' => "hs-datepicker mt-2 w-full rounded-xl border border-border/70 $background px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary z-30", 
-        ]) }} id="{{ $input_id }}" x-ref="pickerInput" type="text" placeholder="{{ $placeholder }}"
+        ]) }} name="{{ $modelName }}" x-ref="pickerInput" type="text" placeholder="{{ $placeholder }}"
         data-hs-datepicker='@json($datepickerOptions)'>
 </div>

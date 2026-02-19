@@ -46,3 +46,8 @@
 @if(!empty($seo['favicon']))
     <link rel="icon" href="{{ $seo['favicon'] }}" type="image/x-icon">
 @endif
+
+
+<script type="application/ld+json">
+{!! json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>

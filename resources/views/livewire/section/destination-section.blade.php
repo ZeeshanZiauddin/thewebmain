@@ -15,16 +15,17 @@
             <div class="flex flex-wrap gap-2" aria-label="Destination filters" role="group">
 
                 @foreach(['all', 'beach', 'city', 'mountain', 'aurora'] as $filter)
-                    <button wire:click="setFilter('{{ $filter }}')" wire:loading.attr="disabled"
-                        wire:target="setFilter('{{ $filter }}')"
-                        class="filterBtn cursor-pointer flex items-center rounded-full border border-border/70 px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary {{ $activeFilter === $filter ? 'bg-white/10 text-text border-border/70' : 'bg-white/5 text-muted border-border/70' }}"
-                        aria-pressed="{{ $activeFilter === $filter ? 'true' : 'false' }}">
-
+                    <button wire:click="{{ $activeFilter !== $filter ? "setFilter('$filter')" : '' }}"
+                        wire:loading.attr="disabled" wire:target="setFilter('{{ $filter }}')"
+                        class="filterBtn flex items-center rounded-full border border-border/70 px-4 py-2 text-sm font-medium
+                           {{ $activeFilter === $filter ? 'bg-white/10 text-text border-border/70 cursor-not-allowed' : 'bg-white/5 text-muted border-border/70 cursor-pointer' }}"
+                        aria-pressed="{{ $activeFilter === $filter ? 'true' : 'false' }}" {{ $activeFilter === $filter ? 'disabled' : '' }}>
                         <span wire:loading wire:target="setFilter('{{ $filter }}')"
-                            class="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full mr-2"></span>
-
+                            class="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full mr-2">
+                        </span>
                         <span x-text="'{{ ucfirst($filter) }}'"></span>
                     </button>
+
                 @endforeach
 
             </div>
@@ -34,7 +35,8 @@
         <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($filteredDestinations as $dest)
                 <article class="destinationCard group rounded-2xl border border-border/70 bg-surface/60 overflow-hidden shadow-glow
-                                   transform transition-transform duration-300 hover:scale-[1.02]" wire:transition>
+                                               transform transition-transform duration-300 hover:scale-[1.02]"
+                    wire:transition>
                     <div class="relative">
                         <div class="absolute inset-0 bg-gradient-to-tr from-primary/15 via-accent/10 to-transparent">
                         </div>
@@ -54,8 +56,8 @@
                             </p>
                             <button
                                 class="cursor-pointer inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold
-                                                                                                                                            {{ $dest['btn_type'] === 'primary' ? 'text-ink bg-primary hover:bg-primaryHover' : 'text-text border border-border/70 bg-white/5 hover:bg-white/10' }}
-                                                                                                                                            transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+                                                                                                                                                        {{ $dest['btn_type'] === 'primary' ? 'text-ink bg-primary hover:bg-primaryHover' : 'text-text border border-border/70 bg-white/5 hover:bg-white/10' }}
+                                                                                                                                                        transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
                                 {{ $dest['btn_text'] }}
                                 <svg class="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">

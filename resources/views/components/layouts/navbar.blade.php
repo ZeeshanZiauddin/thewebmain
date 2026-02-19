@@ -18,20 +18,19 @@
             <!-- Desktop Menu -->
             <div class="hidden md:flex items-center gap-1">
                 <a class="rounded-xl px-3 py-2 text-sm font-medium text-muted hover:text-text hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
+                    href="{{ route('home') }}">Home</a>
+                <a class="rounded-xl px-3 py-2 text-sm font-medium text-muted hover:text-text hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
                     href="{{ route('about') }}">About</a>
                 <a class="rounded-xl px-3 py-2 text-sm font-medium text-muted hover:text-text hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
                     href="{{ route('contact') }}">Contact</a>
 
-                <a class="rounded-xl px-3 py-2 text-sm font-medium text-muted hover:text-text hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
-                    href="#testimonials">Stories</a>
-                <a class="rounded-xl px-3 py-2 text-sm font-medium text-muted hover:text-text hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
-                    href="#planner">Trip planner</a>
+
             </div>
             <div class="hidden md:flex items-center gap-3">
                 <a class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-text border border-border/70 bg-white/5 hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
-                    href="#booking">Get a quote</a>
+                    href="{{ route('contact') }}">Get a quote</a>
                 <a class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-ink bg-primary hover:bg-primaryHover transition-colors shadow-lg shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary"
-                    href="#planner">Start Trip Planner</a>
+                    href="{{ route('home') }}">Book Flights</a>
             </div>
 
             <!-- Mobile Toggle -->

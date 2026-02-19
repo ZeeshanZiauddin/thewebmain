@@ -58,3 +58,41 @@ Route::get('/api/search', [SearchController::class, 'index'])->name('api.destina
 Route::get('/thank-you', function () {
     return view('pages/thankyou');
 })->name('thankyou');
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Call, Whatsapp or email to trips and holiday
+|--------------------------------------------------------------------------
+*/
+Route::get('/call', function () {
+
+    $phone = db_config('website.site.phone');
+
+    if (!$phone) {
+        abort(404);
+    }
+
+    // Keep only digits and +
+    $cleanPhone = preg_replace('/[^0-9+]/', '', $phone);
+
+    return redirect()->away('tel:' . $cleanPhone);
+
+})->name('call');
+
+
+Route::get('/whatsapp', function () {
+
+    $phone = db_config('website.site.whatsapp');
+
+    if (!$phone) {
+        abort(404);
+    }
+
+    // Remove everything except digits
+    $cleanPhone = preg_replace('/\D/', '', $phone);
+
+    return redirect()->away('https://wa.me/' . $cleanPhone);
+
+})->name('whatsapp');

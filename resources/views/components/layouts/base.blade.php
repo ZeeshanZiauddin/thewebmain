@@ -9,10 +9,8 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon-96x96.png') }}" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" />
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}" />
     <meta name="apple-mobile-web-app-title" content="Trips & holiday" />
-    <link rel="manifest" href="{{ asset('site.webmanifest') }}" />
-
+    @laravelPWA
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +27,8 @@
     <!-- ScrollSmoother requires ScrollTrigger -->
     <script src="{{ asset('assets/gsap/dist/ScrollSmoother.min.js') }}"></script>
 
-    <script src="{{ asset('assets/lodash/lodash.min.js') }}"></script>
     <script src="{{ asset('assets/vanilla-calendar-pro/index.js') }}"></script>
+    <script src="{{ asset('assets/lodash/lodash.min.js') }}"></script>
     <!-- Styles / Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -90,6 +88,9 @@
             <!-- ========== END FOOTER ========== -->
         </div>
     </div>
+    <livewire:partials.pwa-install-popup lazy />
+    <livewire:partials.whats-app-widget defer />
+    <livewire:partials.call-back-widget defer />
 
     @livewireScripts
     @stack('scripts')

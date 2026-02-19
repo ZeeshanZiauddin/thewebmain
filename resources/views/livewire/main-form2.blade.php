@@ -3,12 +3,12 @@
 
     <div class="grid grid-cols-3 md:grid-cols-6 lg:gird-cols-7">
         <div
-            class="flex mx-2 col-span-2  gap-x-2 rounded-xl border border-border/70 bg-surface/70 backdrop-blur-xl shadow-glow p-1">
+            class="flex mx-2 col-span-3 md:col-span-2  gap-x-2 rounded-xl border border-border/70 bg-surface/70 backdrop-blur-xl shadow-glow p-1">
             <!-- Return -->
             <button type="button" @click="journey = 'return'" :class="journey === 'return'
             ? 'bg-primary text-ink shadow-sm'
             : 'text-text hover:bg-white/10'"
-                class="w-full px-3 py-1 text-sm font-medium rounded-lg transition-colors focus:outline-none">
+                class="w-full p-3 text-sm font-medium cursor-pointer rounded-lg transition-colors focus:outline-none">
                 Return
             </button>
 
@@ -16,16 +16,16 @@
             <button type="button" @click="journey = 'oneway'" :class="journey === 'oneway'
             ? 'bg-primary text-ink shadow-sm'
             : 'text-text hover:bg-white/10'"
-                class="w-full px-3 py-1 text-sm font-medium rounded-lg transition-colors focus:outline-none">
+                class="w-full p-3 text-sm font-medium rounded-lg cursor-pointer transition-colors focus:outline-none">
                 One Way
             </button>
         </div>
         <div
-            class="flex items-center gap-x-3 col-span-1 gap-x-2 rounded-xl border border-border/70 bg-surface/70 backdrop-blur-xl shadow-glow p-1">
+            class="hidden md:flex items-center gap-x-3 col-span-1 gap-x-2 rounded-xl border border-border/70 bg-surface/70 backdrop-blur-xl shadow-glow p-1">
             <label for="directFlights"
                 class="flex items-center p-3 w-full  rounded-lg text-sm focus:border-primary-focus focus:ring-primary-focus">
                 <input type="checkbox"
-                    class=" shrink-0 me-3 h-5 w-5 rounded border border-border/70 bg-white/5 checked:bg-primary checked:border-primary checked:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 transition-colors dark:bg-surface dark:border-border"
+                    class=" shrink-0 me-3 h-5 w-5 rounded border cursor-pointer border-border/70 bg-white/5 checked:bg-primary checked:border-primary checked:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 transition-colors dark:bg-surface dark:border-border"
                     wire:model="direct" id="directFlights">
                 <span class="text-sm text-muted-foreground-1">Direct Flights</span>
 
@@ -41,23 +41,23 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4  gap-2">
 
                         <div class="grid grid-cols-1">
-                            <label class="block text-sm font-medium mb-1">From</label>
+                            <label for="from" class="block text-sm font-medium mb-1">From</label>
                             <x-form.hs-select wire:model.live="from" :api-url="route('api.destination.search')"
                                 placeholder="Departure City, Airport..." limit="10" />
                         </div>
                         <div class="grid grid-cols-1">
-                            <label class="block text-sm font-medium mb-1">To</label>
+                            <label for="to" class="block text-sm font-medium mb-1">To</label>
                             <x-form.hs-select wire:model.live="to" :api-url="route('api.destination.search')"
                                 placeholder="Destination City, Airport..." limit="10" />
 
                         </div>
                         <div
                             :class="journey === 'oneway' ? 'grid grid-cols-1 col-span-1' : 'grid grid-cols-1 col-span-1'">
-                            <label class="block text-sm font-medium mb-1">Dates</label>
+                            <span class="block text-sm font-medium mb-1">Dates</span>
 
                             <!-- Single DatePicker -->
                             <div wire:ignore :class="{ 'hidden': journey !== 'oneway' }">
-                                <x-form.date-picker type="single" wire:model="dates" />
+                                <x-form.date-picker type="single" wire:model="dates" :inputid="uniqid()" />
                             </div>
 
                             <!-- Range DatePicker -->
@@ -67,7 +67,7 @@
                         </div>
 
                         <div class="grid grid-cols-1">
-                            <label class="block text-sm font-medium mb-1">Passenger class</label>
+                            <span class="block text-sm font-medium mb-1">Passenger class</span>
 
                             <div class="flex gap-4 items-center">
 
@@ -158,8 +158,9 @@
 
                                         <!-- Flight Class -->
                                         <div>
-                                            <label class="block text-sm font-medium mb-1">Flight Class</label>
-                                            <select x-model="flightClass" data-hs-select='{
+                                            <label for="flightClass" class="block text-sm font-medium mb-1">Flight
+                                                Class</label>
+                                            <select x-model="flightClass" id="flightClass" data-hs-select='{
   "placeholder": "Select option...",
   "toggleTag": "<button type=\"button\" aria-expanded=\"false\"></button>",
   "toggleClasses": "hs-select-disabled:pointer-events-none hs-select-disabled:opacity-50 flex justify-between  relative mt-2 w-full cursor-pointer rounded-xl border border-border/70 bg-white/5 px-4 py-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-primary",
@@ -189,28 +190,29 @@
                         </div>
                         <div>
                             <div>
-                                <label for="email" class="block text-sm font-medium mb-1 dark:text-white">
+                                <label for="full_name" class="block text-sm font-medium mb-1 dark:text-white">
                                     Name
                                 </label>
 
                                 <div class="relative">
-                                    <input type="text" id="name" wire:model="name" required placeholder="John Doe"
+                                    <input type="text" id="full_name" name="name" autocomplete="name" wire:model="name"
+                                        required placeholder="John Doe"
                                         class="mt-2 w-full rounded-xl border border-border/70 bg-white/5 px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary">
 
                                     @error('name')
-                                        <div class="absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
-                                            <svg class="shrink-0 size-4 text-red-500" xmlns="http://www.w3.org/2000/svg"
-                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <circle cx="12" cy="12" r="10" />
-                                                <line x1="12" y1="8" x2="12" y2="12" />
-                                                <line x1="12" y1="16" x2="12.01" y2="16" />
-                                            </svg>
-                                        </div>
+                                    <div class="absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
+                                        <svg class="shrink-0 size-4 text-red-500" xmlns="http://www.w3.org/2000/svg"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="8" x2="12" y2="12" />
+                                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                                        </svg>
+                                    </div>
                                     @enderror
                                 </div>
 
                                 @error('name')
-                                    <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+                                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
                                 @enderror
                             </div>
 
@@ -222,33 +224,43 @@
                                 </label>
 
                                 <div class="relative">
-                                    <input type="email" id="email" wire:model="email" placeholder="exmple@email.com"
-                                        required
+                                    <input type="email" id="email" name="email" autocomplete="email" wire:model="email"
+                                        placeholder="exmple@email.com" required
                                         class="mt-2 w-full rounded-xl border border-border/70 bg-white/5 px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary">
 
                                     @error('email')
-                                        <div class="absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
-                                            <svg class="shrink-0 size-4 text-red-500" xmlns="http://www.w3.org/2000/svg"
-                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <circle cx="12" cy="12" r="10" />
-                                                <line x1="12" y1="8" x2="12" y2="12" />
-                                                <line x1="12" y1="16" x2="12.01" y2="16" />
-                                            </svg>
-                                        </div>
+                                    <div class="absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
+                                        <svg class="shrink-0 size-4 text-red-500" xmlns="http://www.w3.org/2000/svg"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="8" x2="12" y2="12" />
+                                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                                        </svg>
+                                    </div>
                                     @enderror
                                 </div>
 
                                 @error('email')
-                                    <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+                                <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
                         <div>
 
-                            <label class="block text-sm font-medium mb-1">Phone</label>
-                            <input type="tel" wire:model="phone" required
+                            <label for="phone" class="block text-sm font-medium mb-1">Phone</label>
+                            <input type="tel" wire:model="phone" name="phone" id="phone" autocomplete="phone" required
                                 class="mt-2 w-full rounded-xl border border-border/70 bg-white/5 px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-primary"
                                 placeholder="44 0000 000 000">
+                        </div>
+                        <div class="flex md:hidden items-center ">
+                            <label for="directFlights"
+                                class="flex items-center py-3 w-full  rounded-lg text-sm focus:border-primary-focus focus:ring-primary-focus">
+                                <input type="checkbox"
+                                    class=" shrink-0 me-3 h-5 w-5 rounded border cursor-pointer border-border/70 bg-white/5 checked:bg-primary checked:border-primary checked:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 transition-colors dark:bg-surface dark:border-border"
+                                    wire:model="direct" id="directFlights">
+                                <span class="text-sm text-muted-foreground-1">Direct Flights</span>
+
+                            </label>
                         </div>
                         <div class=" flex items-end">
 
@@ -273,10 +285,7 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
-        </div>
-        <div class="absolute -bottom-10 -left-8 hidden sm:block z-2" x-data="{
+                <div class="absolute -bottom-10 -left-8 hidden sm:block z-2" x-data="{
         percentage: 0,
         init() {
             const storedPercentage = localStorage.getItem('livePricePercentage');
@@ -294,13 +303,16 @@
             }
         }
      }" x-init="init()">
-            <div
-                class="reduce-motion:no-anim animate-floaty rounded-2xl border border-border/70 bg-surface/70 backdrop-blur-xl shadow-glow px-4 py-3">
-                <p class="text-xs text-muted">Live price watch</p>
-                <p class="mt-1 text-sm font-semibold text-text">
-                    Fares ↘ <span x-text="percentage"></span>% this week
-                </p>
+                    <div
+                        class="reduce-motion:no-anim animate-floaty rounded-2xl border border-border/70 bg-surface/70 backdrop-blur-xl shadow-glow px-4 py-3">
+                        <p class="text-xs text-muted">Live price watch</p>
+                        <p class="mt-1 text-sm font-semibold text-text">
+                            Fares ↘ <span x-text="percentage"></span>% this week
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
+
     </div>
 </form>

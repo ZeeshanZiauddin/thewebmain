@@ -34,12 +34,12 @@
             <!-- Controls -->
             <div class="hidden md:flex  items-center gap-3">
                 <button @click="prev" :disabled="index === 0"
-                    class="rounded-xl border border-border/70 bg-surface/60 cursor-pointer px-4 py-2 text-sm disabled:opacity-40">
+                    class="rounded-xl border border-border/70 bg-surface/60 cursor-pointer disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-40">
                     ← Prev
                 </button>
 
                 <button @click="next" :disabled="index >= total - perPage"
-                    class="rounded-xl border border-border/70 bg-surface/60 cursor-pointer px-4 py-2 text-sm disabled:opacity-40">
+                    class="rounded-xl border border-border/70 bg-surface/60 cursor-pointer disabled:cursor-not-allowed px-4 py-2 text-sm disabled:opacity-40">
                     Next →
                 </button>
             </div>
@@ -60,7 +60,8 @@
                         <figcaption class="mt-5 flex items-center  gap-3">
                             <span
                                 class="h-10 w-10 p-1 rounded-xl bg-gradient-to-br from-accent/30 to-accent2/25 border overflow-hidden border-border/70">
-                                <img src="{{ asset('images/socials/trust-piolet.png') }}" class="w-full" alt="">
+                                <img src="{{ asset('images/socials/trust-piolet.webp') }}" loading="lazy" class="w-full"
+                                    alt="">
                             </span>
 
                             <div>

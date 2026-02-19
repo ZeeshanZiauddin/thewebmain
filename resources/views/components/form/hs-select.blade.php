@@ -48,7 +48,7 @@
                                     }" x-init="init()" class="w-full">
 
     <select {{ $attributes->whereDoesntStartWith('wire:model')->merge(['class' => 'hidden']) }} x-ref="hsSelect"
-        data-hs-select='{
+        id="{{ $modelName }}" data-hs-select='{
             "apiUrl": "{{ $apiUrl }}",
             "apiQuery": "limit={{ $limit }}",
             "apiSearchQueryKey": "q",

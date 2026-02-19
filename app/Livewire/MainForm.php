@@ -125,7 +125,7 @@ class MainForm extends Component
 
     public function searchFlights()
     {
-        $this->validate();
+        // $this->validate();
 
         // Resolve locations
         $from = $this->resolveLocation($this->from);
@@ -198,6 +198,7 @@ class MainForm extends Component
             'return_date' => $returnDate,
         ];
 
+        // dd($data);
         // dd($data);
 
         // ------------------------------

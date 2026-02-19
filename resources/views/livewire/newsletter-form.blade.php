@@ -13,13 +13,13 @@
     <form wire:submit.prevent="submit" class="mt-4 grid grid-cols-2 gap-4">
 
         <div>
-            <input type="text" wire:model="from" placeholder="From"
+            <input type="text" wire:model="from" name="from" placeholder="From"
                 class="w-full rounded-xl border border-border/70 bg-surface/60 px-4 py-3" required>
             @error('from') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
         </div>
 
         <div>
-            <input type="text" wire:model="to" placeholder="To"
+            <input type="text" wire:model="to" name="to" placeholder="To"
                 class="w-full rounded-xl border border-border/70 bg-surface/60 px-4 py-3" required>
             @error('to') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
         </div>
@@ -31,13 +31,13 @@
         </div>
 
         <div>
-            <input type="email" wire:model="email" placeholder="Email"
+            <input type="email" name="email" autocomplete="email" wire:model="email" placeholder="Email"
                 class="w-full rounded-xl border border-border/70 bg-surface/60 px-4 py-3" required>
             @error('email') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
         </div>
 
         <div>
-            <input type="text" wire:model="phone" placeholder="Phone"
+            <input type="text" name="phone" autocomplete="phone" wire:model="phone" placeholder="Phone"
                 class="w-full rounded-xl border border-border/70 bg-surface/60 px-4 py-3" required>
             @error('phone') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
         </div>
