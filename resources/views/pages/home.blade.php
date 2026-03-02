@@ -1,31 +1,32 @@
-@extends('components.layouts.app')
-@section('content')
+<?php
 
+use Livewire\Component;
 
+new class extends Component {
+    //
+};
+?>
 
+<main id="main" class="pt-28">
+    <!-- Hero -->
+    <x-sections.hero2 />
+    <!-- Trust Strip -->
+    <x-sections.trust-strip />
+    <!-- Spread The Cost -->
+    <x-sections.spread-the-cost />
 
-    <main id="main" class="pt-28">
-        <!-- Hero -->
-        <x-sections.hero2 />
-        <!-- Trust Strip -->
-        <x-sections.trust-strip />
-        <!-- Spread The Cost -->
-        <x-sections.spread-the-cost />
+    <!-- Destinations Sections -->
+    <livewire:sections.destinations />
 
-        <livewire:section.destination-section defer />
+    <!-- Airline Slider -->
+    <x-sections.airline-slider />
 
-        <!-- Airline Slider -->
-        <x-sections.airline-slider />
+    <!-- Install Pwa Section -->
+    <x-sections.pwa-install />
 
-        <!-- Install Pwa Section -->
-        <x-sections.pwa-install />
+    <!-- Reviews Sections -->
+    <livewire:sections.reviews />
 
-        <!-- Reviews Sections -->
-        <livewire:section.review />
-
-        <!-- News Letter Sections -->
-        <x-sections.newsletter />
-    </main>
-
-
-@endsection
+    <!-- News Letter Sections -->
+    <x-sections.newsletter />
+</main>

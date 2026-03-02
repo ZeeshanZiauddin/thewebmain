@@ -13,6 +13,7 @@ class Review extends Model
         'destination',
         'message',
         'is_active',
+        'platform'
     ];
 
     protected $casts = [

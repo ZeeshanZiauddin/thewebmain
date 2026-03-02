@@ -62,6 +62,6 @@ class Seo extends Component
 
     public function render()
     {
-        return view('components.layouts.seo');
+        return view('layouts.seo');
     }
 }

@@ -29,7 +29,7 @@
 
                     <!-- Right: Form & Snapshot -->
                     <div class="lg:col-span-5">
-                        <livewire:newsletter-form defer />
+                        <livewire:forms.newsletter defer />
 
                     </div>
 

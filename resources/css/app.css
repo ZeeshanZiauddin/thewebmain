@@ -23,9 +23,10 @@
     --color-border: #223064;
 
     --color-primary: #06b6d4;
-    --color-primary-hover: #0891b2;
+    --color-primaryHover: #0891b2;
     --color-accent: #ec4899;
     --color-accent2: #a78bfa;
+    --color-danger: #f0691e;
 
     --color-good: #22c55e;
     --color-warn: #f59e0b;
@@ -42,6 +43,11 @@
 /* version 1.0 */
 :root {
     color-scheme: dark;
+}
+
+html,
+body {
+    height: auto;
 }
 
 body {
@@ -190,4 +196,67 @@ body {
 
 .vc {
     z-index: 10;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    50% {
+        transform: translateX(4px);
+    }
+    75% {
+        transform: translateX(-4px);
+    }
+}
+.shake-hover:hover {
+    animation: shake 0.4s ease-in-out infinite;
+}
+
+.vc-date[data-vc-date-selected] {
+    background-color: var(--color-primary) !important;
+    color: var(--color-ink) !important;
+    font-weight: bold;
+}
+
+:is(
+    .vc-date[data-vc-date-hover="first"][data-vc-date-selected],
+    .vc-date[data-vc-date-hover="last"][data-vc-date-selected],
+    .vc-date[data-vc-date-selected="first"],
+    .vc-date[data-vc-date-selected="last"]
+):before {
+    background-color: var(--color-primary);
+}
+
+.vc-date[aria-current="date"] {
+    background-color: color-mix(
+        in oklab,
+        var(--color-white) 5%,
+        transparent
+    ) !important;
+    color: #fff !important;
+    font-weight: bold;
+}
+
+.vc-date[data-vc-date-selected="middle"] {
+    background-color: color-mix(
+        in oklab,
+        var(--color-white) 5%,
+        transparent
+    ) !important;
+    color: #fff !important;
+    font-weight: bold;
+}
+
+.dark .vc:not([data-vc-theme="light"]) {
+    border-color: color-mix(in oklab, var(--color-border) 70%, transparent);
+    background-color: #0d132e;
+}
+
+.vc-date:hover:before {
+    border-color: color-mix(in oklab, var(--color-border) 70%, transparent);
 }

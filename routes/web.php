@@ -1,37 +1,27 @@
 <?php
 
 use App\Http\Controllers\Api\SearchController;
+use App\Livewire\Pages\Contact;
 use Illuminate\Support\Facades\Route;
 use App\Models\Policy;
-
+use App\Livewire\Pages\Home;
 /*
 |--------------------------------------------------------------------------
-| Home Page Route
+| Home, about, contact Page Route
 |--------------------------------------------------------------------------
 */
-Route::get('/', function () {
-    return view('pages.home');
-})->name('home');
 
+Route::livewire('/', 'pages::home')->name('home');
+Route::livewire('/contact-us', 'pages::contact')->name('contact');
+Route::livewire('/about-us', 'pages::about')->name('about');
 /*
 |--------------------------------------------------------------------------
-| About Us Page Route
+| Umrah Routes LIST, SHOW
 |--------------------------------------------------------------------------
 */
-Route::get('/about-us', function () {
-    // Fetch the policy record with slug 'about-us'
-    $aboutPolicy = Policy::where('slug', 'about-us')->firstOrFail();
-
-    // Pass it to the view
-    return view('pages.about', [
-        'policy' => $aboutPolicy,
-    ]);
-})->name('about');
+Route::livewire('/umrah-packages', 'pages::umrah.list')->name('umrah.list');
 
 
-Route::get('/contact-us', function () {
-    return view('pages.contact');
-})->name('contact');
 
 /*
 |--------------------------------------------------------------------------
@@ -96,3 +86,10 @@ Route::get('/whatsapp', function () {
     return redirect()->away('https://wa.me/' . $cleanPhone);
 
 })->name('whatsapp');
+
+
+// Route::view('/offline', '/vendor/laravelpwa/offline.blade.php');
+
+Route::get('/offline', function () {
+    return view('vendor.laravelpwa.offline');
+})->name('offline');

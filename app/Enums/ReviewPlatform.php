@@ -7,6 +7,7 @@ enum ReviewPlatform: string
     case Trustpilot = 'trustpilot';
     case Google = 'google';
     case Facebook = 'facebook';
+    case Umrah = 'umrah';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum ReviewPlatform: string
             self::Trustpilot => 'Trustpilot',
             self::Google => 'Google Reviews',
             self::Facebook => 'Facebook',
+            self::Umrah => 'Umrah Reviews',
         };
     }
 

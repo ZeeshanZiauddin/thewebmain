@@ -36,7 +36,7 @@
                 </div> -->
             </div>
             <div class="md:absolute -bottom-[30%]  w-full md:w-[90%] lg:w-7xl">
-                <livewire:main-form />
+                <livewire:forms.main lazy />
             </div>
         </div>
     </div>

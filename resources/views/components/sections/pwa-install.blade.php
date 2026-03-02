@@ -7,7 +7,7 @@
                 <div class="grid lg:grid-cols-12 gap-8 items-center">
                     <!-- Right: Form & Snapshot -->
                     <div class="lg:col-span-4">
-                        <img src="{{ asset('images/pwa-banner.webp') }}" class="max-w-full rounded-2xl "
+                        <img src="{{ asset('images/pwa-banner.webp') }}" class="max-w-full bg-slate-800 rounded-2xl "
                             alt="Install PWA" loading="lazy">
                     </div>
 
@@ -54,20 +54,25 @@
                             </li>
                         </ul>
 
-                        <div x-data="pwaInstall()">
-                            <button
-                                class=" rounded-xl mt-4 px-5 py-3 flex items-center text-sm font-semibold text-ink bg-primary hover:bg-primaryHover transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
-                                @click="installPWA()">
+                        <div x-data="pwaInstall()" x-init="init()" x-cloak>
+                            <button x-show="!isInstalled" @click="installPWA()"
+                                class="rounded-xl mt-4 px-5 py-3 flex items-center text-sm cursor-pointer font-semibold text-ink bg-primary hover:bg-primaryHover transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
                                 <svg width="20" class="me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
-                                    fill="currentColor" aria-hidden="true" data-slot="icon">
+                                    fill="currentColor">
                                     <path
                                         d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 0 0-1.09-1.03l-2.955 3.129V2.75Z">
                                     </path>
                                     <path
                                         d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z">
                                     </path>
-                                </svg> <span x-text="buttonText">Install App</span>
+                                </svg>
+
+                                <span x-text="buttonText"></span>
                             </button>
+
+                            <div x-show="isInstalled" class="mt-4 text-green-500 font-semibold">
+                                App Installed ✅
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -76,7 +81,6 @@
     </div>
 
 </section>
-
 <script>
     function pwaInstall() {
         return {
@@ -85,50 +89,54 @@
             buttonText: 'Install App',
 
             init() {
-                // Listen for PWA install availability
+                // Already installed (Android / Desktop)
+                if (window.matchMedia('(display-mode: standalone)').matches) {
+                    this.isInstalled = true;
+                    this.buttonText = 'App Installed ✅';
+                    return;
+                }
+
+                // iOS installed check
+                if (window.navigator.standalone === true) {
+                    this.isInstalled = true;
+                    this.buttonText = 'App Installed ✅';
+                    return;
+                }
+
+                // Listen for install availability
                 window.addEventListener('beforeinstallprompt', (e) => {
+                    console.log('PWA install available');
                     e.preventDefault();
                     this.deferredPrompt = e;
                 });
 
-                // Detect when app is installed
+                // When installed
                 window.addEventListener('appinstalled', () => {
+                    console.log('PWA installed');
                     this.isInstalled = true;
                     this.buttonText = 'App Installed ✅';
+                    this.deferredPrompt = null;
                 });
-
-                // Check if app is already installed (for iOS/Chrome)
-                if (window.matchMedia('(display-mode: standalone)').matches) {
-                    this.isInstalled = true;
-                    this.buttonText = 'App Installed ✅';
-                }
             },
 
             async installPWA() {
-                if (this.isInstalled) {
-                    alert('App is already installed!');
+                if (!this.deferredPrompt) {
+                    alert('Install not available on this device yet.');
                     return;
                 }
 
-                if (this.deferredPrompt) {
-                    this.deferredPrompt.prompt();
-                    const {
-                        outcome
-                    } = await this.deferredPrompt.userChoice;
+                this.deferredPrompt.prompt();
 
-                    if (outcome === 'accepted') {
-                        this.isInstalled = true;
-                        this.buttonText = 'App Installed ✅';
-                        alert('App installed successfully!');
-                    } else {
-                        alert('Installation cancelled.');
+                const {
+                    outcome
+                } = await this.deferredPrompt.userChoice;
 
-                    }
-
-                    this.deferredPrompt = null;
-                } else {
-                    alert('Installation not available on this device.');
+                if (outcome === 'accepted') {
+                    this.isInstalled = true;
+                    this.buttonText = 'App Installed ✅';
                 }
+
+                this.deferredPrompt = null;
             }
         }
     }

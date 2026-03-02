@@ -617,16 +617,16 @@
         },
         {
             "name": "danihidayatx/image-optimizer",
-            "version": "v2.1.0",
+            "version": "v2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/danihidayatx/image-optimizer.git",
-                "reference": "a88c157c91586c81b6a496ad4f1ee3ebf386dc49"
+                "reference": "2e7401ff2a2190aba18a48f8f079b4d62a9242ed"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/danihidayatx/image-optimizer/zipball/a88c157c91586c81b6a496ad4f1ee3ebf386dc49",
-                "reference": "a88c157c91586c81b6a496ad4f1ee3ebf386dc49",
+                "url": "https://api.github.com/repos/danihidayatx/image-optimizer/zipball/2e7401ff2a2190aba18a48f8f079b4d62a9242ed",
+                "reference": "2e7401ff2a2190aba18a48f8f079b4d62a9242ed",
                 "shasum": ""
             },
             "require": {
@@ -695,7 +695,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-03T10:19:43+00:00"
+            "time": "2026-02-17T12:27:56+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
